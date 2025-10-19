@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spotify Clone - HTML/CSS/JS</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo"></div>
+          <div>SpotyClone</div>
+        </div>
+
+        <nav class="nav">
+          <a href="#">Home</a>
+          <a href="#">Search</a>
+          <a href="#">Your Library</a>
+        </nav>
+
+        <div class="playlists">
+          <div class="playlist-item">Liked Songs</div>
+          <div class="playlist-item">Top Hits</div>
+          <div class="playlist-item">Chill Vibes</div>
+          <div class="playlist-item">Workout</div>
+          <div class="playlist-item">Indie</div>
+        </div>
+
+        <div class="credits">Made with ❤️ — HTML/CSS/JS</div>
+      </aside>
+
+      <!-- Main content area -->
+      <main class="main">
+        <header class="header">
+          <div class="nav-controls">
+            <button class="btn" id="backBtn" title="Back">◀</button>
+            <button class="btn" id="forwardBtn" title="Forward">▶</button>
+          </div>
+
+          <div class="header-right">
+            <div class="search">
+              <!-- small search icon -->
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden
+              >
+                <path
+                  d="M21 21l-4.35-4.35"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                ></circle>
+              </svg>
+              <input id="searchInput" placeholder="Search" />
+            </div>
+
+            <!-- user avatar placeholder -->
+            <div class="avatar">A</div>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="left-col">
+            <div class="hero">
+              <div class="cover">AL</div>
+              <div>
+                <h1 id="heroTitle">Today's Top Picks</h1>
+                <p id="heroDesc">
+                  A collection of popular tracks to get you moving.
+                </p>
+              </div>
+            </div>
+
+            <div class="tracks" id="tracksList" aria-live="polite">
+              <!-- Tracks are injected by script.js -->
+            </div>
+          </div>
+
+          <aside class="rightcard">
+            <h3>Up Next</h3>
+            <div id="queueList">
+              <!-- Queue items injected by script.js -->
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <!-- Player bar (bottom) -->
+      <div class="player" id="playerBar" role="region" aria-label="Player bar">
+        <div class="left">
+          <div class="cover-sm" id="playerCover">AL</div>
+          <div class="player-meta">
+            <div id="playerTitle" class="player-title">No track</div>
+            <div id="playerArtist" class="player-artist">—</div>
+          </div>
+        </div>
+
+        <div class="controls" aria-hidden="false">
+          <div class="control-buttons">
+            <button class="btn" id="shuffleBtn">🔀</button>
+            <button class="btn" id="prevBtn">⏮</button>
+            <button class="btn play" id="playPauseBtn">▶</button>
+            <button class="btn" id="nextBtn">⏭</button>
+            <button class="btn" id="repeatBtn">🔁</button>
+          </div>
+
+          <div class="progress">
+            <div class="bar" id="progressBar">
+              <div class="fill" id="progressFill"></div>
+            </div>
+            <div class="time-row">
+              <span id="curTime">0:00</span><span id="durTime">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-controls">
+          <!-- volume icon placeholder -->
+          <div class="volume-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 9v6h4l5 5V4l-5 5H5z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </div>
+          <input
+            type="range"
+            id="volumeRange"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Link to external JS file -->
+    <script src="script.js"></script>
+  </body>
+</html>
